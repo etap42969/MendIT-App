@@ -1,9 +1,7 @@
 import axios from 'axios';
 import { VideoItem, FavoritoItem } from '../types';
 
-// ⚠️ Muda para o IP do teu servidor backend
-// Em emulador Android usa 10.0.2.2 para aceder ao localhost do PC
-export const BASE_URL = 'http://192.168.1.10:8080';
+export const BASE_URL = 'https://mendit-backend.onrender.com';
 
 const api = axios.create({
   baseURL: BASE_URL,
@@ -71,10 +69,11 @@ export const getFavoritos = async (userId: number, token: string): Promise<Favor
   return data;
 };
 
-export const addFavorito = async (payload: AddFavoritoPayload, token: string): Promise<void> => {
-  await api.post('/favoritos', payload, {
+export const addFavorito = async (payload: AddFavoritoPayload, token: string): Promise<FavoritoItem> => {
+  const { data } = await api.post<FavoritoItem>('/favoritos', payload, {
     headers: { Authorization: `Bearer ${token}` },
   });
+  return data;
 };
 
 export const removeFavorito = async (favoritoId: number, token: string): Promise<void> => {

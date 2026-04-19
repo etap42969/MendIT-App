@@ -54,7 +54,11 @@ export default function RegisterScreen({ navigation }: Props) {
       await saveUser(user);
       navigation.replace('Main', { user });
     } catch (err: any) {
-      Alert.alert('Erro', err?.response?.data?.detail ?? 'Falha no registo.');
+      if (!err.response) {
+        Alert.alert('Erro de ligação', 'Não foi possível contactar o servidor. Verifica se o backend está ativo.');
+      } else {
+        Alert.alert('Erro', err.response.data?.detail ?? 'Falha no registo.');
+      }
     } finally {
       setLoading(false);
     }

@@ -104,15 +104,17 @@ export default function VideoDetailScreen({ route, navigation }: Props) {
         setFavId(null);
         Alert.alert('Removido', 'Vídeo removido dos favoritos.');
       } else {
-        await addFavorito({ video_id: video.id, user_id: user.id }, user.token);
-        const favs = await getFavoritos(user.id, user.token);
-        const f = favs.find(x => x.video_id === video.id);
-        if (f) setFavId(f.id);
+        const newFav = await addFavorito({ video_id: video.id, user_id: user.id }, user.token);
+        setFavId(newFav.id);
         setIsFav(true);
         Alert.alert('Guardado', 'Vídeo adicionado aos favoritos!');
       }
     } catch (err: any) {
-      Alert.alert('Erro', err?.response?.data?.detail ?? 'Falha ao atualizar favoritos.');
+      const detail = err?.response?.data?.detail;
+      const msg = typeof detail === 'string'
+        ? detail
+        : (err?.message ?? 'Falha ao atualizar favoritos.');
+      Alert.alert('Erro', msg);
     }
   };
 
